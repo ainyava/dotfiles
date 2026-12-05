@@ -2,6 +2,10 @@ local map = vim.keymap.set
 
 -- Personal shortcuts loaded after LazyVim's defaults.
 vim.g.loaded_ctrlp = 1
+map("n", "<leader>t", function()
+  vim.api.nvim_put({ "- [x] (" .. os.date("%H:%M") .. ") " }, "l", true, true)
+  vim.cmd.startinsert({ bang = true })
+end, { desc = "Add timestamped todo" })
 map({ "n", "i", "v" }, "<A-Down>", "<A-j>", { remap = true })
 map({ "n", "i", "v" }, "<A-Up>", "<A-k>", { remap = true })
 map({ "n", "i", "v" }, "<C-p>", function() Snacks.picker.files() end, { desc = "Find Files" })
